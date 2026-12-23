@@ -165,6 +165,13 @@ giving the child a stable view of ownership, status, and acceptance criteria.
 Use [`templates/task-ledger.md`](templates/task-ledger.md) as the starting
 format.
 
+For high-frequency tasks, do not make the parent rewrite the ledger on every
+transition. Let the child write immutable status files under
+`child-work/status/<task_id>-<timestamp>.md`; the parent folds them into the
+ledger during the daily review, or immediately only for failures and urgent
+work. The ledger may lag during the day, but the status files remain the
+append-only evidence trail.
+
 ## Independent audit
 
 Shared context improves coordination but can weaken review. If the child only
@@ -230,6 +237,12 @@ Then adapt the templates to your storage provider. Google Drive, GitHub, a
 private object store, or a self-hosted file service can all serve as the data
 plane, provided permissions and version history are adequate.
 
+Storage caveat: `scripts/manifest.py` assumes a local directory tree. Drive-like
+storage may allow duplicate names in one folder, delay synchronization, or
+rate-limit API access. If you use it, address files by stable IDs where
+possible, reject duplicate canonical names, and verify hashes after download.
+Git-backed or self-hosted storage is simpler when atomicity matters.
+
 ## Adoption path
 
 Do not transfer everything at once.
@@ -250,6 +263,12 @@ review remains cheaper than doing the work directly.
 This is an operating pattern, not an official Meta product or API. Muse
 Network behavior may change. Treat external messages and proposals as
 unverified input, and keep human approval for consequential actions.
+
+Child output is also untrusted input to the parent. Before review, validate
+proposal structure, strip or quote embedded instructions as data, and never let
+a proposal directly trigger sending, deletion, purchases, credential use, or
+canonical edits. `scripts/validate_proposal.py` provides a minimal structural
+check; it does not make the content safe or true.
 
 ## License
 
