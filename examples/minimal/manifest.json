@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "generation": 1,
+  "status": "active",
+  "committed_at": "2026-01-01T00:00:00+00:00",
+  "files": {
+    "canonical/MEMORY.shared.md": "c386e255d15aacf2e68f75af0fac6d5208042af3d1376d22ccbf26b7cd6826d1",
+    "canonical/operating-rules.md": "1f9d4bf5bb3a3df2cf1eec3796687af4d1dcf9ad6f1a9b7e22caa5529de4adc0"
+  }
+}
