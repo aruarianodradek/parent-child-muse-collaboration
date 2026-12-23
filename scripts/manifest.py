@@ -17,6 +17,8 @@ from pathlib import Path
 
 def canonical_files(root: Path) -> dict[str, str]:
     canonical = root / "canonical"
+    if not canonical.is_dir():
+        raise SystemExit(f"canonical directory missing: {canonical}")
     return {
         str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(canonical.rglob("*"))
@@ -34,8 +36,26 @@ def main() -> int:
     files = canonical_files(root)
     manifest_path = root / "manifest.json"
 
+    if not files:
+        print("canonical directory is empty; refusing to publish", file=sys.stderr)
+        return 1
     if command == "write":
-        generation = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+        if len(sys.argv) < 4:
+            print("generation is required", file=sys.stderr)
+            return 2
+        generation = int(sys.argv[3])
+        if manifest_path.exists():
+            old = json.loads(manifest_path.read_text(encoding="utf-8"))
+            old_gen = old.get("generation")
+            if not isinstance(old_gen, int):
+                print("existing manifest generation is invalid", file=sys.stderr)
+                return 1
+            if generation < old_gen:
+                print("generation rollback refused", file=sys.stderr)
+                return 1
+            if generation == old_gen and old.get("files") != files:
+                print("same-generation content change refused", file=sys.stderr)
+                return 1
         manifest = {
             "schema_version": 1,
             "generation": generation,
