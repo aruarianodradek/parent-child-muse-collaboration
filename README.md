@@ -290,3 +290,11 @@ check; it does not make the content safe or true.
 ## License
 
 Licensed under the MIT License. See [`LICENSE`](LICENSE).
+
+
+### Child applied-state check
+
+The child stores its applied generation and the full hash list locally. On
+each sync it refuses a lower generation, and refuses the same generation if
+any hash differs from the applied hash list. Only a higher generation with
+matching downloaded hashes may replace the shared cache.
