@@ -1,6 +1,7 @@
-# Decision <proposal-id>
+# Decision
 
-- Decision: accept / reject / defer
-- Reason:
-- Reflected in generation:
-- Decided at:
+- proposal_id:
+- decision: accept / reject / defer
+- reason:
+- reflected_in_generation:
+- decided_at:

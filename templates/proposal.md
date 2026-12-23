@@ -1,13 +1,14 @@
-# Proposal <id>
+# Proposal
 
-- Base generation:
-- Priority: high / medium / low
-- Type: correction / addition / deletion / operating rule / log
-- Evidence:
-- Source:
-- Confidence:
-- Last checked:
-- Replaces:
-- Diff:
-- Impact:
-- Privacy: no private information / exception report required
+- proposal_id:
+- base_generation:
+- priority: high / medium / low
+- type: correction / addition / deletion / operating rule / log
+- evidence:
+- source:
+- confidence:
+- last_checked:
+- replaces:
+- diff:
+- impact:
+- privacy: no private information / exception report required
