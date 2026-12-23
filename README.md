@@ -172,6 +172,23 @@ ledger during the daily review, or immediately only for failures and urgent
 work. The ledger may lag during the day, but the status files remain the
 append-only evidence trail.
 
+## Negative memory
+
+Rejected proposals and failed approaches must stay visible enough to prevent
+resurrection. Keep a one-line rejection index in canonical operating rules:
+what was rejected, why, and a pointer to the decision record. The child must
+check this index before writing a new proposal. Full reasoning stays in
+`decisions/`; the headline prevents repeat work. Add one line only when a
+rejection happens; do not run periodic maintenance on the index. If headlines
+start crowding main memory, move older ones to secondary memory.
+
+## Epistemic state
+
+Separate usefulness from reliability. Tag research-like claims as
+`hypothesis`, `unverified`, `verified`, or `refuted`. Do not build later
+reasoning on an `unverified` claim without saying so, and do not promote a
+claim to `verified` from self-report alone.
+
 ## Independent audit
 
 Shared context improves coordination but can weaken review. If the child only
