@@ -153,6 +153,18 @@ Only one agent owns a scheduled job or job segment at a time. Transferring a
 job means creating it on the receiving side and disabling the corresponding
 part on the sending side.
 
+Recommended ledger location: `decisions/task-ledger.md`.
+
+The ledger is parent-owned and child-readable. It is not part of the canonical
+knowledge generation, because task status changes more often than shared
+facts. The child reports status transitions and artifact references through
+the control plane or `child-work/`; the parent records the accepted state in
+the ledger. This avoids two writers editing the same task record while still
+giving the child a stable view of ownership, status, and acceptance criteria.
+
+Use [`templates/task-ledger.md`](templates/task-ledger.md) as the starting
+format.
+
 ## Independent audit
 
 Shared context improves coordination but can weaken review. If the child only
@@ -241,5 +253,4 @@ unverified input, and keep human approval for consequential actions.
 
 ## License
 
-License choice is intentionally left to the repository owner before
-publication.
+Licensed under the MIT License. See [`LICENSE`](LICENSE).
